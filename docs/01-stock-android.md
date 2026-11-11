@@ -1,5 +1,4 @@
-# Reverse Engineering Report: Netronix E60QH2 E-Book Reader
-### Slovak Telekom OEM Device
+# 1. The stock Android firmware
 
 ---
 
@@ -117,7 +116,7 @@ The bootloader is just as open: U-Boot waits 1 s (`bootdelay=1`) with no
 password, and **Ctrl+C** (or any key) on the console stops it at the
 `eBR-1A #` prompt. From there you can load and boot your own kernel from the
 microSD (`fatload mmc 1:1 …; bootm …`) or over serial (`loady`), and change
-the environment (`saveenv`). See [hardware-map.md](hardware-map.md).
+the environment (`saveenv`). See [the hardware map](02-hardware-map.md).
 
 ### Privilege level
 
@@ -242,7 +241,7 @@ fcntl.ioctl(fb, MXCFB_WAIT_COMPLETE, struct.pack('I', 1))
 os.close(fb)
 ```
 
-A full example (Braille-art demo) is [`stock/mxcfb_draw.py`](../stock/mxcfb_draw.py).
+A full example (Braille-art demo) is [`extras/stock/mxcfb_draw.py`](../extras/stock/mxcfb_draw.py).
 
 ### Step-by-step Usage
 

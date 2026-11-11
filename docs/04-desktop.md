@@ -1,4 +1,6 @@
-# E60QH2 graphical interface
+# 4. The graphical interface
+
+> Paths in this chapter are relative to [`port/`](../port/).
 
 The interface uses Xorg's fbdev driver, Openbox, and Python/Tk apps. It runs
 in portrait, 1072×1448: Xorg rotates the framebuffer (`Option "Rotate" "CW"`;
@@ -93,7 +95,7 @@ The launcher is `/usr/local/bin/e60-launcher`; the service is
   ran in a four-second smoke test without reporting errors.
 - Captured real zForce touch movement and six Home press/release pairs.
 - Touch lift was never reported before the `patches/0001-zforce-v2-touch-states.patch` kernel
-  fix (see README). After it, `tools/touchcal.py` (9 crosshairs, 60 px from
+  fix (see [chapter 3](03-mainline-linux.md)). After it, `tools/touchcal.py` (9 crosshairs, 60 px from
   the edges, desktop stopped) measured 9.7 px mean / 17.3 px max error
   (about 1.4 mm). The fitted affine is near identity, so Xorg uses no
   Coordinate Transformation Matrix. Portrait rotation is not yet validated.

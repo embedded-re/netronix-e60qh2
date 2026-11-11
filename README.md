@@ -7,7 +7,7 @@ documents the hardware and the stock firmware, and ports mainline Linux to it.
 The port uses Linux 7.2 and Alpine 3.24 from the microSD, and leaves the eMMC
 with stock Android untouched.
 
-![DIBUK Saga e-reader on its retail boxes](docs/images/dibuk-saga.png)
+![DIBUK Saga e-reader on its retail boxes](images/dibuk-saga.png)
 
 It was sold as the **DIBUK Saga**, an e-reader paired with the DIBUK e-book
 store and "powered by" Telekom. The
@@ -26,11 +26,23 @@ resume. Also working:
   accuracy is 9.7 px mean.
 
 There is no audio or Bluetooth hardware. Details are in
-[linux/README.md](linux/README.md).
+[chapter 3](docs/03-mainline-linux.md).
 
 At boot the reader opens a full-screen e-ink terminal with an on-screen
 keyboard, without X. `gui` starts an Xorg desktop with a touch launcher and a
-PDF/EPUB book reader. See [linux/DESKTOP.md](linux/DESKTOP.md).
+PDF/EPUB book reader. See [chapter 4](docs/04-desktop.md).
+
+## The story in short
+
+1. **[The stock firmware](docs/01-stock-android.md).** A labelled UART header gave a root shell with
+   no password, and ADB ran as root too. That was enough to copy the whole eMMC and to draw on the
+   e-ink panel from Android.
+2. **[A hardware map for a new OS](docs/02-hardware-map.md).** Every bus, GPIO, PMIC rail and
+   partition, read from the live device and the eMMC copy, and matched to mainline Linux drivers.
+3. **[Mainline Linux](docs/03-mainline-linux.md).** Linux 7.2 and Alpine on the microSD, booted from
+   the stock U-Boot. The display needed an out-of-tree EPDC driver, and touch needed a kernel patch.
+4. **[The graphical interface](docs/04-desktop.md).** An e-ink terminal with an on-screen keyboard
+   at boot, and an Xorg desktop with a touch launcher and a book reader.
 
 ## Security as shipped
 
@@ -49,19 +61,20 @@ password.
 
 This made the port possible without opening any exploit path. It also means
 that anyone who held the device for a few minutes could read or replace
-everything on it. Details: [docs/stock-android.md](docs/stock-android.md)
-(UART, root, ADB, eMMC dump) and [docs/hardware-map.md](docs/hardware-map.md)
+everything on it. Details: [docs/01-stock-android.md](docs/01-stock-android.md)
+(UART, root, ADB, eMMC dump) and [docs/02-hardware-map.md](docs/02-hardware-map.md)
 (U-Boot, fuses).
 
-## Layout
+## Repo layout
 
-| Path | Contents |
+| Path | What |
 |---|---|
-| [`docs/hardware-map.md`](docs/hardware-map.md) | SoC, buses, GPIOs, PMICs, panel, partitions, U-Boot; how they map to mainline |
-| [`docs/stock-android.md`](docs/stock-android.md) | stock firmware: UART root shell, eMMC backup, drawing on the panel from Android |
-| `docs/stock-boot.log`, `docs/hwmap_raw/` | stock boot log and raw probe output from the live device |
-| [`linux/`](linux/README.md) | the Linux port: kernel patches, device tree, EPDC driver, rootfs build, desktop and terminal, tools |
-| `stock/` | scripts for the stock Android system |
+| [`docs/`](docs/) | the write-up (start here) |
+| [`hardware/`](hardware/) | hardware summary and raw probe output from the live device |
+| [`port/`](port/) | the Linux port: kernel patches, device tree, EPDC driver, rootfs build, desktop and terminal, tools |
+| [`logs/`](logs/) | stock boot log and the first mainline boot logs |
+| [`extras/stock/`](extras/stock/) | scripts for the stock Android system |
+| [`images/`](images/) | photos |
 
 ## Not in this repository
 
@@ -74,7 +87,7 @@ proprietary, specific to one unit, or too large:
 
 The build reads the WiFi `nvram.txt` from the stock `/system` and the EPD
 waveform from the eMMC dump. Both come from your own device; see
-[linux/README.md](linux/README.md#build). `linux/fetch.sh` downloads the kernel
+[chapter 3](docs/03-mainline-linux.md#build). `port/fetch.sh` downloads the kernel
 and Alpine sources, verifies their checksums, and applies the patches.
 
 ## License
@@ -82,8 +95,8 @@ and Alpine sources, verifies their checksums, and applies the patches.
 Open source. This guide and its code are under the [MIT License](LICENSE),
 except for these parts, which keep their upstream licenses:
 
-- Kernel patches, the device tree and `linux/drivers/mxc-epdc` are GPL-2.0,
+- Kernel patches, the device tree and `port/drivers/mxc-epdc` are GPL-2.0,
   as derived from Linux and Andreas Kemnade's EPDC driver.
-- `linux/desktop/usr/local/lib/e60/pyte` is pyte 0.8.2 (LGPL-3.0, license
+- `port/desktop/usr/local/lib/e60/pyte` is pyte 0.8.2 (LGPL-3.0, license
   included).
-- `linux/ref/` holds upstream reference material under its original licenses.
+- `port/ref/` holds upstream reference material under its original licenses.

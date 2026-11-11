@@ -73,8 +73,9 @@ ln -sf epdc_PENG060D.fw "$R/lib/firmware/imx/epdc/epdc.fw"
 # Overlay (config files) and RE material
 cp -a overlay/. "$R"/
 mkdir -p "$R/root/re"
-cp "$TOP/../docs/hwmap_raw/"*.txt "$R/root/re/"
-cp "$TOP/../docs/hardware-map.md" "$TOP/tools/devmem.c" "$R/root/re/"
+cp "$TOP/../hardware/hwmap_raw/"*.txt "$R/root/re/"
+cp "$TOP/../docs/02-hardware-map.md" "$R/root/re/hardware-map.md"
+cp "$TOP/tools/devmem.c" "$R/root/re/"
 
 # Services
 add() { mkdir -p "$R/etc/runlevels/$2"; ln -sf "/etc/init.d/$1" "$R/etc/runlevels/$2/$1"; }

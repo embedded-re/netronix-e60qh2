@@ -1,4 +1,6 @@
-# Mainline Linux for the E60QH2 (RE build)
+# 3. Mainline Linux for the E60QH2
+
+> Paths in this chapter are relative to [`port/`](../port/). Run the build commands from there.
 
 Linux 7.2.11 + Alpine 3.24 armv7 on the microSD; the eMMC (stock Android)
 is not touched.
@@ -56,7 +58,7 @@ For root SSH, put your public key in `overlay/root/.ssh/authorized_keys`
 (git-ignored) before running `rootfs.sh`.
 
 After flashing, copy `desktop/` and `install-desktop.sh` to the reader and
-run `sh install-desktop.sh` (installs packages; see [DESKTOP.md](DESKTOP.md)).
+run `sh install-desktop.sh` (installs packages; see [chapter 4](04-desktop.md)).
 
 Kernel changes are in `patches/` (applied by `fetch.sh`):
 `0001-zforce-v2-touch-states.patch` (touch, see below) and
@@ -138,7 +140,7 @@ does not automatically pace Xorg.
 At boot the reader starts a full-screen e-ink terminal with an on-screen
 keyboard, without X (`e60-term`). Typing `gui` starts the Xorg/Openbox
 desktop (launcher, book reader, backlight), and leaving it returns to the
-terminal. See [DESKTOP.md](DESKTOP.md) for install, service controls,
+terminal. See [chapter 4](04-desktop.md) for install, service controls,
 tested hardware, and remaining validation gaps.
 
 Two RTC deep-suspend tests passed; enabling `wpa_cli` fixes DHCP recovery
@@ -165,7 +167,7 @@ takes precedence.
 | `dts/` | E60QH2 device tree |
 | `drivers/mxc-epdc/` | EPDC DRM driver, Kemnade's `kobo/drm-merged-7.1` ported to 7.2 (out of tree) |
 | `overlay/` | config files copied into the image |
-| `desktop/`, `install-desktop.sh` | e-ink terminal, X desktop, launcher, book reader ([DESKTOP.md](DESKTOP.md)) |
+| `desktop/`, `install-desktop.sh` | e-ink terminal, X desktop, launcher, book reader ([chapter 4](04-desktop.md)) |
 | `tools/` | host and device helpers: `boot_sd.py`/`catch_uboot.py` (serial), `mkuimage.py`, `touchcal.py` (touch accuracy), `wfinfo.py`/`wfmodes.py` (waveform), `fbtest.py`/`modedemo.py` (panel tests), `decode_iomux.py`, `devmem.c` |
 | `ref/` | upstream reference material: Kemnade's EPDC RFC, 7.1 driver and DT sources, inkwave |
-| `logs/` | serial logs of the first mainline boots |
+| [`../logs/`](../logs/) (repo root) | serial logs of the first mainline boots (`mainline-boot*.log`) |

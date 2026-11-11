@@ -4,7 +4,7 @@
  * Mainboard: 37NB-E60QH0+4A1, hwconfig PCB = E60QH0
  *
  * Near-twin of the Tolino Shine 2 HD (E60QF2). Differences measured on the
- * live device (stock kernel GPIO table + IOMUXC dump, see docs/hwmap_raw/):
+ * live device (stock kernel GPIO table + IOMUXC dump, see hardware/hwmap_raw/):
  *  - system storage is an 8-bit eMMC on uSDHC4 (FEC pads), not an internal uSD
  *  - uSDHC2 is the removable microSD slot, card detect on SD2_DAT4 (gpio5 2)
  *  - home button on KEY_COL0 (gpio3 24)
@@ -159,7 +159,7 @@
 	clock-names = "epdc_axi", "epdc_pix";
 	/*
 	 * Stock clocks epdc_pix from PLL5 at 79.999999 MHz during updates
-	 * (docs/hwmap_raw/epdc_compare/). The default parent (pll3_pfd1, 540 MHz)
+	 * (hardware/hwmap_raw/epdc_compare/). The default parent (pll3_pfd1, 540 MHz)
 	 * only gives 77.14 MHz; 960 MHz / 12 = 80 MHz exactly.
 	 */
 	assigned-clocks = <&clks IMX6SL_CLK_EPDC_PIX_SEL>,
@@ -176,7 +176,7 @@
 
 	/*
 	 * Mode table of the ED060KG1 waveform (320_R057_AF2701), decoded from
-	 * frame counts / drive patterns (linux/tools/wfmodes.py):
+	 * frame counts / drive patterns (port/tools/wfmodes.py):
 	 * 0 INIT, 1 DU, 2 GC16, 3-5 GL16/GLR16/GLD16 (identical data), 6 A2, 7 DU4.
 	 * gc4 is used by the hardware auto-select for 4-level content.
 	 */

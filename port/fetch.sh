@@ -43,4 +43,4 @@ if [ ! -x dl/apkstatic/sbin/apk.static ]; then
 	test -x dl/apkstatic/sbin/apk.static
 fi
 
-echo "Ready. Next: bash kconfig.sh (see README.md)."
+echo "Ready. Next: bash kconfig.sh (see docs/03-mainline-linux.md)."

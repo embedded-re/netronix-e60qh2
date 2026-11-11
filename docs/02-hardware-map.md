@@ -1,10 +1,10 @@
-# Netronix E60QH2 — Hardware Map for a New OS
+# 2. Hardware map for a new OS
 
 Collected 2026-10-18 from the live device (root shell over UART, `kstb`), the
 eMMC dump (`local/backup/mmcblk0.img`, not in the repository), the stock kernel and U-Boot binaries, and
-upstream Linux / postmarketOS sources. Raw probe output is in `hwmap_raw/`.
+upstream Linux / postmarketOS sources. Raw probe output is in [`hardware/hwmap_raw/`](../hardware/hwmap_raw/).
 
-The resulting port is in [`linux/`](../linux/README.md); section 13 below was
+The resulting port is in [`port/`](../port/) (write-up: [chapter 3](03-mainline-linux.md)); section 13 below was
 the plan before it.
 
 Legend: **[live]** read from the running device · **[dump]** read from the
@@ -357,7 +357,7 @@ Stock numbers are global (0-based); mainline bank = n/32+1, line = n%32.
 ## 12. Stock kernel facts [live/dump]
 
 * Linux 3.0.35 (NXP L3.0.35 BSP + Netronix), gcc 4.4.3, no device tree.
-  Full config in `hwmap_raw/config.txt` (from `/proc/config.gz`).
+  Full config in `hardware/hwmap_raw/config.txt` (from `/proc/config.gz`).
 * Custom char devices: `/dev/ntx_io` (misc minor 190, Netronix ioctl
   interface used by the Android apps), `/dev/pxp_device`.
 * WiFi module loaded by `libhardware_legacy` from `/system/wifi/bcmdhd.ko`.
